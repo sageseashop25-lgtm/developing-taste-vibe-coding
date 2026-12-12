@@ -424,6 +424,31 @@
 .tl__step.is-on .tl__n{color:var(--kd-700);font-weight:700}
 .tl__t{font-size:12.5px;font-weight:700;line-height:1.2}
 
+/* Tool links that appear on the active workflow step */
+.tool-links{display:flex;flex-wrap:wrap;gap:8px;min-height:34px}
+.tool-link{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:var(--r-pill);
+  background:var(--kd-100);border:1px solid var(--kd-200);
+  color:var(--kd-900);font-size:12.5px;font-weight:700;
+  text-decoration:none;
+  transition:transform .2s var(--ease-out),background .2s,border-color .2s,box-shadow .2s;
+}
+.tool-link:hover{transform:translateY(-2px);background:var(--kd-200);border-color:var(--kd-500);box-shadow:var(--shadow-sm)}
+.tool-link:focus-visible{outline:2px solid var(--kd-700);outline-offset:2px}
+.tool-link svg{width:14px;height:14px;flex:none}
+.tool-link--ghost{background:var(--surface);border-color:var(--line);color:var(--ink-2)}
+.tool-link--ghost:hover{background:var(--kd-100);border-color:var(--kd-500);color:var(--ink)}
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:12px 14px;border-radius:var(--r-md);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.toolbar__label{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted-2);margin-right:2px;
+}
+
 /* ---------- Page 16: Question cards ---------- */
 .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .qcard{

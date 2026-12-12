@@ -57,6 +57,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><use href="#i-question"/></svg>
       <span class="help-label">Keys</span>
     </button>
+    <button class="btn btn--ghost btn--sm" data-reset aria-label="Reset deck" title="Reset deck (press R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 4v5h5"/></svg>
+      <span class="help-label">Reset</span>
+    </button>
   </div>
 </header>
 
@@ -1328,6 +1332,7 @@ Run the build before reporting a task complete.</pre>
         <div class="c8">
           <p style="font-size:16px;color:var(--ink-2)" data-tl-body>Write down what you are building and who it is for, in plain sentences. This is the artefact every later step is measured against &mdash; and the one that stops you building the wrong thing beautifully.</p>
           <p class="small muted mt-3" data-tl-out>Output: a one-page brief you would be happy to hand to a stranger.</p>
+          <div class="tool-links mt-3" data-tl-tools aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -1336,6 +1341,15 @@ Run the build before reporting a task complete.</pre>
       <span class="chip">Steps 01&ndash;05 &middot; Direction</span>
       <span class="chip">Steps 06&ndash;08 &middot; Building</span>
       <span class="chip">Steps 09&ndash;10 &middot; Shipping</span>
+    </div>
+
+    <div class="toolbar mt-4" data-r style="--i:5">
+      <span class="toolbar__label">Open the tools</span>
+      <a class="tool-link" href="https://copilot.com/home" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg><span>Copilot &middot; spec + DESIGN.md</span></a>
+      <a class="tool-link tool-link--ghost" href="https://c-fu.github.io/kracked_designs/index.html#grid" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg><span>Style grid</span></a>
+      <a class="tool-link tool-link--ghost" href="https://uxplanet.org/50-design-styles-every-designer-should-know-for-better-prompting-56c09d55db62" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg><span>Medium &middot; 50 styles</span></a>
+      <a class="tool-link" href="https://stitch.google.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg><span>Google Stitch &middot; wireframe</span></a>
+      <a class="tool-link" href="https://v0.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg><span>V0 &middot; build + deploy</span></a>
     </div>
 
     <div class="takeaway mt-6" data-r style="--i:6">
@@ -1594,6 +1608,16 @@ Run the build before reporting a task complete.</pre>
             <span class="res-card__url">archive.org</span>
           </a>
 
+          <a class="res-card c4" href="https://c-fu.github.io/UI-UX-Comparative-Lab/" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip chip--kd">Practice</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-eye"/></svg>
+            </div>
+            <div class="res-card__t">UI/UX Comparative Lab</div>
+            <p class="res-card__d">Comparative UI/UX practice, in depth. Study good against bad side by side &mdash; the exact skill Page 03 trains.</p>
+            <span class="res-card__url">c-fu.github.io/UI-UX-Comparative-Lab</span>
+          </a>
+
           <a class="res-card c12" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">
             <div class="res-card__top">
               <span class="chip chip--kd">Tool &middot; install locally</span>
@@ -1690,6 +1714,7 @@ Run the build before reporting a task complete.</pre>
       <div class="help__row"><span>First / last slide</span><span class="keys"><kbd>Home</kbd><kbd>End</kbd></span></div>
       <div class="help__row"><span>All slides (jump)</span><span class="keys"><kbd>C</kbd></span></div>
       <div class="help__row"><span>This help</span><span class="keys"><kbd>?</kbd></span></div>
+      <div class="help__row"><span>Reset the whole deck</span><span class="keys"><kbd>R</kbd></span></div>
       <div class="help__row"><span>Close any overlay</span><span class="keys"><kbd>Esc</kbd></span></div>
     </div>
     <p class="help__note small muted mt-4">Tip: press <kbd>F</kbd> for fullscreen. Use <kbd>C</kbd> to open the slide grid, then click any page to jump.</p>

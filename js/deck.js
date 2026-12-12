@@ -163,6 +163,7 @@
           document.exitFullscreen();
         }
         break;
+      case 'r': case 'R': e.preventDefault(); resetDeck(); break;
     }
   });
 
@@ -178,6 +179,13 @@
   $$('[data-open-help]').forEach(function (b) { b.addEventListener('click', openHelp); });
   $$('[data-close-help]').forEach(function (b) { b.addEventListener('click', closeHelp); });
   elHelp.addEventListener('click', function (e) { if (e.target === elHelp) closeHelp(); });
+
+  /* reset — reload to page 0, clearing every interaction and the score */
+  function resetDeck() {
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
+  }
+  $$('[data-reset]').forEach(function (b) { b.addEventListener('click', resetDeck); });
 
   /* deep link */
   var m = /^#p(\d+)$/.exec(location.hash || '');
@@ -669,6 +677,35 @@
     deploy:    { p: 'Shipping', t: 'Deploy', b: 'Put it somewhere a stranger can reach it. Unshipped work teaches you nothing about your taste, because you never watch anyone use it.', o: 'Output: a live URL.' },
     showcase:  { p: 'Shipping', t: 'KD Showcase', b: 'Publish it, get it in front of people who design, and let them tell you what they see. This is the loop that actually builds taste.', o: 'Output: feedback you did not expect.' }
   };
+  // Tool links surfaced on the relevant workflow steps.
+  var L = 'https://';
+  var tlTools = {
+    spec:     [{ t: 'Microsoft Copilot \u2014 write the spec', u: L + 'copilot.com/home' }],
+    questions:[{ t: 'Microsoft Copilot \u2014 interrogate the brief', u: L + 'copilot.com/home' }],
+    refs:     [{ t: 'Kracked designs \u2014 style grid', u: L + 'c-fu.github.io/kracked_designs/index.html#grid' },
+               { t: 'Medium \u2014 50 design styles', u: L + 'uxplanet.org/50-design-styles-every-designer-should-know-for-better-prompting-56c09d55db62', ghost: true }],
+    designmd: [{ t: 'Microsoft Copilot \u2014 make DESIGN.md', u: L + 'copilot.com/home' },
+               { t: 'Style grid \u2014 pick the direction', u: L + 'c-fu.github.io/kracked_designs/index.html#grid', ghost: true }],
+    stitch:   [{ t: 'Google Stitch \u2014 make the wireframe', u: L + 'stitch.google.com/' }],
+    v0:       [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }],
+    deploy:   [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }]
+  };
+  var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg>';
+  function renderTools(step) {
+    var box = $('[data-tl-tools]');
+    if (!box) return;
+    box.innerHTML = '';
+    (tlTools[step] || []).forEach(function (x) {
+      var a = document.createElement('a');
+      a.className = 'tool-link' + (x.ghost ? ' tool-link--ghost' : '');
+      a.href = x.u;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = ICON_LINK + '<span></span>';
+      a.querySelector('span').textContent = x.t;
+      box.appendChild(a);
+    });
+  }
   $$('[data-step]').forEach(function (btn) {
     if (!btn.classList.contains('tl__step')) return;
     btn.addEventListener('click', function () {
@@ -679,8 +716,10 @@
       $('[data-tl-title]').textContent = d.t;
       $('[data-tl-body]').textContent = d.b;
       $('[data-tl-out]').textContent = d.o;
+      renderTools(btn.dataset.step);
     });
   });
+  renderTools('spec');
 
   /* ======================================================================
      13. PAGE 16 — QUESTIONS
