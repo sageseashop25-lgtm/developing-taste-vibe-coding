@@ -22,6 +22,7 @@
   var elDots  = $('#dots');
   var elOv    = $('#overview');
   var elOvGrid= $('#ovGrid');
+  var elHelp  = $('#help');
   var btnPrev = $('[data-prev]');
   var btnNext = $('[data-next]');
 
@@ -136,8 +137,12 @@
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
 
+    if (elHelp.classList.contains('is-open')) {
+      if (e.key === 'Escape' || e.key === '?' || e.key === '/') { e.preventDefault(); closeHelp(); }
+      return;
+    }
     if (elOv.classList.contains('is-open')) {
-      if (e.key === 'Escape') { e.preventDefault(); closeOverview(); }
+      if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') { e.preventDefault(); closeOverview(); }
       return;
     }
     switch (e.key) {
@@ -148,7 +153,16 @@
         e.preventDefault(); prev(); break;
       case 'Home': e.preventDefault(); go(0); break;
       case 'End':  e.preventDefault(); go(total - 1); break;
-      case 'Escape': case 'o': case 'O': e.preventDefault(); openOverview(); break;
+      case 'c': case 'C': e.preventDefault(); openOverview(); break;
+      case '?': case '/': e.preventDefault(); openHelp(); break;
+      case 'f': case 'F':
+        e.preventDefault();
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+        break;
     }
   });
 
@@ -157,6 +171,13 @@
   function closeOverview() { elOv.classList.remove('is-open'); }
   $$('[data-open-overview]').forEach(function (b) { b.addEventListener('click', openOverview); });
   elOv.addEventListener('click', function (e) { if (e.target === elOv) closeOverview(); });
+
+  /* keyboard help */
+  function openHelp()  { elHelp.classList.add('is-open'); }
+  function closeHelp() { elHelp.classList.remove('is-open'); }
+  $$('[data-open-help]').forEach(function (b) { b.addEventListener('click', openHelp); });
+  $$('[data-close-help]').forEach(function (b) { b.addEventListener('click', closeHelp); });
+  elHelp.addEventListener('click', function (e) { if (e.target === elHelp) closeHelp(); });
 
   /* deep link */
   var m = /^#p(\d+)$/.exec(location.hash || '');

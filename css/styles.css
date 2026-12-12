@@ -186,6 +186,41 @@ img,svg{display:block;max-width:100%}
 .ov-card__t{font-family:var(--font-display);font-size:20px;line-height:1.15}
 .ov-card__d{font-size:12px;color:var(--muted);margin-top:auto}
 
+/* ---------- Keyboard help ---------- */
+.help{
+  position:fixed;inset:0;z-index:90;display:none;
+  background:rgba(30,27,24,.42);backdrop-filter:blur(6px);
+  place-items:center;padding:20px;
+}
+.help.is-open{display:grid}
+.help__card{
+  width:min(560px,100%);padding:28px;border-radius:var(--r-lg);
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);
+}
+.help__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.help__close{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-size:24px;line-height:1;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.help__close:hover{background:var(--kd-100);color:var(--ink)}
+.help__grid{margin-top:22px;border-top:1px solid var(--line)}
+.help__row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 2px;border-bottom:1px solid var(--line);
+  font-size:14.5px;color:var(--ink-2);
+}
+.keys{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+kbd{
+  font-family:var(--font-mono);font-size:11.5px;line-height:1;
+  padding:6px 9px;border-radius:7px;
+  background:var(--paper-2);border:1px solid var(--line-2);
+  border-bottom-width:2px;color:var(--ink);white-space:nowrap;
+}
+.help__note{line-height:1.6}
+.help__note kbd{padding:3px 6px;font-size:11px}
+
 /* ---------- Typography ---------- */
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
@@ -411,6 +446,7 @@ em.accent{font-style:italic;color:var(--kd-700)}
   .topbar{padding:10px 16px;gap:10px}
   .brand__mark{height:22px}
   .topbar [data-open-overview]{font-size:12px;padding:8px 12px}
+  .topbar [data-open-help]{display:none}
 
   /* Rail: 20 dots cannot fit a phone — show prev / counter / next. */
   .rail{bottom:14px;gap:6px;padding:7px 10px;max-width:calc(100vw - 24px)}

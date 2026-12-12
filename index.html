@@ -53,6 +53,10 @@
     <div class="counter" aria-live="polite">
       <b id="cur">01</b><span class="counter__sep">/</span><span id="tot">20</span>
     </div>
+    <button class="btn btn--ghost btn--sm" data-open-help aria-label="Keyboard shortcuts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><use href="#i-question"/></svg>
+      <span class="help-label">Keys</span>
+    </button>
   </div>
 </header>
 
@@ -1668,6 +1672,28 @@ Run the build before reporting a task complete.</pre>
 <!-- ============ OVERVIEW ============ -->
 <div class="overview" id="overview" role="dialog" aria-label="Slide overview" aria-modal="true">
   <div class="overview__grid" id="ovGrid"></div>
+</div>
+
+<!-- ============ KEYBOARD HELP ============ -->
+<div class="help" id="help" role="dialog" aria-label="Keyboard shortcuts" aria-modal="true">
+  <div class="help__card" role="document">
+    <div class="help__head">
+      <div>
+        <div class="eyebrow eyebrow--plain">Presenter shortcuts</div>
+        <h3 class="h3 mt-2">Drive the deck from your laptop</h3>
+      </div>
+      <button class="help__close" data-close-help aria-label="Close">&times;</button>
+    </div>
+    <div class="help__grid">
+      <div class="help__row"><span>Next slide</span><span class="keys"><kbd>&rarr;</kbd><kbd>Space</kbd><kbd>PgDn</kbd></span></div>
+      <div class="help__row"><span>Previous slide</span><span class="keys"><kbd>&larr;</kbd><kbd>PgUp</kbd><kbd>Backspace</kbd></span></div>
+      <div class="help__row"><span>First / last slide</span><span class="keys"><kbd>Home</kbd><kbd>End</kbd></span></div>
+      <div class="help__row"><span>All slides (jump)</span><span class="keys"><kbd>C</kbd></span></div>
+      <div class="help__row"><span>This help</span><span class="keys"><kbd>?</kbd></span></div>
+      <div class="help__row"><span>Close any overlay</span><span class="keys"><kbd>Esc</kbd></span></div>
+    </div>
+    <p class="help__note small muted mt-4">Tip: press <kbd>F</kbd> for fullscreen. Use <kbd>C</kbd> to open the slide grid, then click any page to jump.</p>
+  </div>
 </div>
 
 <script src="js/deck.js"></script>
