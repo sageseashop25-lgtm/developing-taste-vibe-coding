@@ -30,6 +30,7 @@
   var elOv    = $('#overview');
   var elOvGrid= $('#ovGrid');
   var elHelp  = $('#help');
+  var elLb    = $('#lightbox');
   var btnPrev = $('[data-prev]');
   var btnNext = $('[data-next]');
 
@@ -144,6 +145,10 @@
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
 
+    if (elLb.classList.contains('is-open')) {
+      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+      return;
+    }
     if (elHelp.classList.contains('is-open')) {
       if (e.key === 'Escape' || e.key === '?' || e.key === '/') { e.preventDefault(); closeHelp(); }
       return;
@@ -186,6 +191,31 @@
   $$('[data-open-help]').forEach(function (b) { b.addEventListener('click', openHelp); });
   $$('[data-close-help]').forEach(function (b) { b.addEventListener('click', closeHelp); });
   elHelp.addEventListener('click', function (e) { if (e.target === elHelp) closeHelp(); });
+
+  /* screenshot lightbox */
+  function openLightbox(btn) {
+    var side = btn.closest('.vote__side');
+    var img = side ? $('img', side) : null;
+    if (!img) return;
+    $('#lbImg').src = img.src;
+    $('#lbImg').alt = img.alt;
+    $('#lbTitle').textContent = btn.dataset.title || '';
+    $('#lbCaption').textContent = btn.dataset.caption || '';
+    elLb.classList.add('is-open');
+    $('[data-close-lightbox]').focus();
+  }
+  function closeLightbox() {
+    elLb.classList.remove('is-open');
+  }
+  $$('[data-zoom]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(btn);
+    });
+  });
+  $$('[data-close-lightbox]').forEach(function (b) { b.addEventListener('click', closeLightbox); });
+  elLb.addEventListener('click', function (e) { if (e.target === elLb) closeLightbox(); });
 
   /* reset — reload to page 0, clearing every interaction and the score */
   function resetDeck() {
@@ -314,8 +344,7 @@
     var done = false;
     var chosenCorrect = false;
 
-    sides.forEach(function (side) {
-      side.addEventListener('click', function () {
+    function castVote(side) {
         if (done) return;
         done = true;
         var isRight = side.dataset.correct === 'true';
@@ -337,6 +366,13 @@
         }
         score.answered++;
         if (isRight) score.correct++;
+    }
+
+    sides.forEach(function (side) {
+      side.addEventListener('click', function () { castVote(side); });
+      side.addEventListener('keydown', function (e) {
+        if (e.target !== side) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); castVote(side); }
       });
     });
 
