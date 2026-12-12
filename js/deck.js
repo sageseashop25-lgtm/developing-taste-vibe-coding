@@ -682,7 +682,7 @@
   var tlTools = {
     spec:     [{ t: 'Microsoft Copilot \u2014 write the spec', u: L + 'copilot.com/home' }],
     questions:[{ t: 'Microsoft Copilot \u2014 interrogate the brief', u: L + 'copilot.com/home' }],
-    refs:     [{ t: 'Kracked designs \u2014 style grid', u: L + 'c-fu.github.io/kracked_designs/index.html#grid' },
+    refs:     [{ t: 'Style grid \u2014 choose a direction', u: L + 'c-fu.github.io/kracked_designs/index.html#grid' },
                { t: 'Medium \u2014 50 design styles', u: L + 'uxplanet.org/50-design-styles-every-designer-should-know-for-better-prompting-56c09d55db62', ghost: true }],
     designmd: [{ t: 'Microsoft Copilot \u2014 make DESIGN.md', u: L + 'copilot.com/home' },
                { t: 'Style grid \u2014 pick the direction', u: L + 'c-fu.github.io/kracked_designs/index.html#grid', ghost: true }],
