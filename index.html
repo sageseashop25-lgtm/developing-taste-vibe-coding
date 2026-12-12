@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KD Presents — Developing Taste in Vibe Coding</title>
+<meta name="description" content="AI can generate. Taste decides. An interactive session on developing design taste for vibe coding.">
+<link rel="icon" href="assets/brand/kd-wordmark-tight.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- ============ ICON SPRITE ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-bulb"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></g>
+    <g id="i-check"><path d="M4 12.5l5 5L20 6.5"/></g>
+    <g id="i-x"><path d="M6 6l12 12M18 6L6 18"/></g>
+    <g id="i-arrow-r"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+    <g id="i-arrow-l"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+    <g id="i-grid"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></g>
+    <g id="i-sparkle"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3ZM19 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></g>
+    <g id="i-palette"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1h2A4 4 0 0 0 21 13a9 9 0 0 0-9-10Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></g>
+    <g id="i-stack"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 12.5l9 5 9-5M3 17l9 5 9-5"/></g>
+    <g id="i-file"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></g>
+    <g id="i-question"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5M12 17h.01"/></g>
+    <g id="i-trophy"><path d="M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M9 20h6M12 14v6"/></g>
+    <g id="i-link"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g>
+    <g id="i-book"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM4 19a2 2 0 0 1 2-2h13"/></g>
+    <g id="i-cursor"><path d="M5 3l6.5 17 2.4-6.6L20.5 11 5 3Z"/></g>
+    <g id="i-layers"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></g>
+    <g id="i-rocket"><path d="M12 3c3.5 1.5 5.5 5 5.5 9l-2.5 3h-6L6.5 12c0-4 2-7.5 5.5-9ZM9.5 15l-2 5 4.5-2 4.5 2-2-5M12 9.5v2"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+    <g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></g>
+    <g id="i-lock"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></g>
+    <g id="i-eye"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
+    <g id="i-hand"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V11m0-.5V4.5a1.5 1.5 0 0 1 3 0V11m0-.5V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4.6 14a1.5 1.5 0 0 1 2.5-1.7L8 13.5"/></g>
+  </defs>
+</svg>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <a class="brand" href="#p0" data-goto="0">
+    <img class="brand__mark" src="assets/brand/kd-wordmark-tight.svg" alt="KD">
+    <span class="brand__tag">Presents</span>
+  </a>
+  <div class="topbar__right">
+    <button class="btn btn--ghost btn--sm" data-open-overview aria-label="Open slide overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-grid"/></svg>
+      <span>Contents</span>
+    </button>
+    <div class="counter" aria-live="polite">
+      <b id="cur">01</b><span class="counter__sep">/</span><span id="tot">20</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ DECK ============ -->
+<main class="deck" id="deck">
+
+<!-- ================= PAGE 0 — WELCOME ================= -->
+<section class="slide is-active" data-title="Welcome" data-n="0" aria-label="Welcome">
+  <div class="slide__inner">
+    <div class="bento" style="align-items:center">
+      <div class="c7" data-r style="--i:0">
+        <div class="eyebrow">KD Presents &middot; A session on taste</div>
+        <h1 class="h1">Developing Taste<br>in <em class="accent">Vibe Coding</em></h1>
+        <p class="lead mt-5">AI can generate.<br><strong style="font-weight:700;color:var(--ink)">Taste decides.</strong></p>
+        <div class="row wrap gap-3 mt-6">
+          <button class="btn btn--primary" data-next>
+            <span>Start Journey</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+          </button>
+          <button class="btn btn--ghost" data-open-overview>Browse all 20 pages</button>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:2">
+        <div class="bento">
+          <div class="card card--tint c12" style="padding:26px 22px;display:grid;place-items:center">
+            <img src="assets/brand/kd-wordmark-tight.svg" alt="KD wordmark" style="width:min(300px,100%);height:auto">
+          </div>
+          <div class="card c6 card--pad">
+            <div class="h4 muted">Format</div>
+            <div class="h3 mt-2">20 pages</div>
+            <p class="small muted mt-2">8 quizzes, 6 builders</p>
+          </div>
+          <div class="card c6 card--pad">
+            <div class="h4 muted">You leave with</div>
+            <div class="h3 mt-2">A taste score</div>
+            <p class="small muted mt-2">Measured, not guessed</p>
+          </div>
+          <div class="card c12 card--pad" style="background:var(--ink);border-color:transparent;color:#F3EEF6">
+            <div class="row between gap-3">
+              <div>
+                <div class="h4" style="color:var(--kd-300)">The shift</div>
+                <p class="mt-2" style="font-family:var(--font-display);font-size:22px;line-height:1.25">The bottleneck moved. It is no longer making. It is <em style="color:var(--kd-primary)">recognising</em>.</p>
+              </div>
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="var(--kd-primary)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><use href="#i-sparkle"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-8" data-r style="--i:4">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">The goal is not to become better at prompting. The goal is to become better at making design decisions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 1 — DOOR KNOB TEST ================= -->
+<section class="slide" data-title="The Door Knob Test" data-n="1">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 01 &middot; Affordance</div>
+    <h2 class="h2" data-r style="--i:1">The Door Knob Test</h2>
+    <p class="lead mt-4" data-r style="--i:2">Two doors. Same size, same wall, same room behind them. Try to open each one.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="doors">
+          <!-- Door A -->
+          <div class="door-wrap">
+            <button class="door" data-door="a" aria-label="Door A — gold handle. Click to try opening.">
+              <svg viewBox="0 0 200 300" class="door__svg" aria-hidden="true">
+                <rect x="2" y="2" width="196" height="296" rx="6" fill="#EFE7DA" stroke="#D5C9B6" stroke-width="2"/>
+                <rect x="14" y="14" width="172" height="272" rx="4" fill="#E7DCCB"/>
+                <rect x="30" y="34" width="140" height="100" rx="3" fill="none" stroke="#D0C2AC" stroke-width="1.5"/>
+                <rect x="30" y="152" width="140" height="110" rx="3" fill="none" stroke="#D0C2AC" stroke-width="1.5"/>
+                <!-- ornate gold handle -->
+                <g class="door__handle">
+                  <ellipse cx="150" cy="150" rx="13" ry="17" fill="#C9A227"/>
+                  <ellipse cx="150" cy="150" rx="9" ry="12.5" fill="#E3C35A"/>
+                  <circle cx="150" cy="150" r="4.5" fill="#A8821A"/>
+                  <path d="M150 133c-6-10-18-10-20-2M150 167c-6 10-18 10-20 2" stroke="#B8922A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </g>
+              </svg>
+              <span class="door__tag">Door A</span>
+            </button>
+            <div class="door__msg" data-door-msg="a" aria-live="polite">Try it</div>
+          </div>
+
+          <!-- Door B -->
+          <div class="door-wrap">
+            <button class="door" data-door="b" aria-label="Door B — lever handle with push plate. Click to try opening.">
+              <svg viewBox="0 0 200 300" class="door__svg" aria-hidden="true">
+                <rect x="2" y="2" width="196" height="296" rx="6" fill="#EFE7DA" stroke="#D5C9B6" stroke-width="2"/>
+                <rect x="14" y="14" width="172" height="272" rx="4" fill="#E7DCCB"/>
+                <rect x="30" y="34" width="140" height="100" rx="3" fill="none" stroke="#D0C2AC" stroke-width="1.5"/>
+                <rect x="30" y="152" width="140" height="110" rx="3" fill="none" stroke="#D0C2AC" stroke-width="1.5"/>
+                <!-- push plate -->
+                <rect x="128" y="120" width="44" height="62" rx="5" fill="#3D3832"/>
+                <text x="150" y="146" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="#FBF9F6" letter-spacing="1.4">PUSH</text>
+                <!-- lever -->
+                <g class="door__handle">
+                  <rect x="134" y="158" width="32" height="9" rx="4.5" fill="#C9A0DC"/>
+                  <circle cx="139" cy="162.5" r="5.5" fill="#B980D3"/>
+                </g>
+              </svg>
+              <span class="door__tag">Door B</span>
+            </button>
+            <div class="door__msg" data-door-msg="b" aria-live="polite">Try it</div>
+          </div>
+        </div>
+        <div class="row wrap gap-3 mt-4">
+          <div class="chip" data-step="1">1. Would you open this door?</div>
+          <div class="chip" data-step="2">2. Can you figure out HOW to open it?</div>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">Which is better UX?</div>
+            <div class="quiz__opts quiz__opts--2" style="grid-template-columns:1fr">
+              <button class="opt" data-correct="false">
+                <span class="opt__key">A</span><span>Gold handle</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
+              </button>
+              <button class="opt" data-correct="true">
+                <span class="opt__key">B</span><span>Easy-to-understand handle</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+              </button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">Answer &mdash; the easy-to-understand handle</div>
+              <p><strong>Why:</strong> users care about clarity more than aesthetics. Door A is prettier. Door B tells you what to do in under a second. A handle that needs a label is a design that failed to explain itself.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card--pad mt-4 card--paper">
+          <div class="h4">What this teaches</div>
+          <ul class="ticklist mt-3">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>An <strong>affordance</strong> is a clue about how to use something.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>If the user has to think, the design has already cost you.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Beautiful things can still be confusing. Design is not decoration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 — UI vs UX ================= -->
+<section class="slide" data-title="UI vs UX" data-n="2">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 02 &middot; The distinction</div>
+    <h2 class="h2" data-r style="--i:1">UI vs UX</h2>
+    <p class="lead mt-4" data-r style="--i:2">Same product. Two different jobs. Switch the lens and watch what changes.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="seg" role="tablist" aria-label="Lens">
+            <button class="seg__btn is-on" role="tab" aria-selected="true" data-lens="ui">
+              <span class="seg__k">UI</span><span>Looks</span>
+            </button>
+            <button class="seg__btn" role="tab" aria-selected="false" data-lens="ux">
+              <span class="seg__k">UX</span><span>Works</span>
+            </button>
+          </div>
+
+          <div class="lens mt-5">
+            <!-- UI view -->
+            <div class="lens__pane is-on" data-pane="ui">
+              <div class="ui-demo">
+                <div class="ui-demo__head">
+                  <div class="ui-demo__title">Checkout</div>
+                  <div class="ui-demo__pill">2 items</div>
+                </div>
+                <div class="ui-demo__row">
+                  <div class="ui-demo__thumb" style="background:var(--kd-200)"></div>
+                  <div style="flex:1">
+                    <div class="ui-demo__name">Ceramic pour-over</div>
+                    <div class="ui-demo__meta">Matte white &middot; 1 &times; $38</div>
+                  </div>
+                </div>
+                <div class="ui-demo__row">
+                  <div class="ui-demo__thumb" style="background:#E8DCCB"></div>
+                  <div style="flex:1">
+                    <div class="ui-demo__name">Filter papers</div>
+                    <div class="ui-demo__meta">Unbleached &middot; 1 &times; $9</div>
+                  </div>
+                </div>
+                <div class="ui-demo__foot">
+                  <div class="ui-demo__total">$47.00</div>
+                  <div class="ui-demo__cta">Pay now</div>
+                </div>
+              </div>
+              <p class="small muted mt-3">What you see: colour, type, radius, shadow, spacing, icon weight.</p>
+            </div>
+
+            <!-- UX view -->
+            <div class="lens__pane" data-pane="ux">
+              <div class="ux-demo">
+                <div class="ux-step"><span class="ux-step__n">1</span><div><b>Cart</b><span>Sees the total before committing</span></div></div>
+                <div class="ux-step"><span class="ux-step__n">2</span><div><b>Address</b><span>Autofilled from last order</span></div></div>
+                <div class="ux-step"><span class="ux-step__n">3</span><div><b>Payment</b><span>One tap, saved card</span></div></div>
+                <div class="ux-step is-good"><span class="ux-step__n">4</span><div><b>Confirmation</b><span>Arrives in 11 seconds</span></div></div>
+              </div>
+              <p class="small muted mt-3">What happens: sequence, time, errors, recovery, memory load.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">Which is UI?</div>
+            <div class="quiz__opts quiz__opts--4" style="grid-template-columns:1fr">
+              <button class="opt" data-correct="true">
+                <span class="opt__key">A</span><span>Purple button</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+              </button>
+              <button class="opt" data-correct="false">
+                <span class="opt__key">B</span><span>Fast checkout</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
+              </button>
+              <button class="opt" data-correct="false">
+                <span class="opt__key">C</span><span>Good search</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
+              </button>
+              <button class="opt" data-correct="false">
+                <span class="opt__key">D</span><span>Clear navigation</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg>
+              </button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">Colours and visuals are UI. Behaviour is UX.</div>
+              <p>A purple button is something you <strong>see</strong>. Fast checkout, good search and clear navigation are things that <strong>happen</strong> &mdash; you cannot screenshot them, but you can feel them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">UI is how something looks. UX is how something works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 3 — GOOD vs BAD UX ================= -->
+<section class="slide" data-title="Good vs Bad UX" data-n="3">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 03 &middot; Comparative lab</div>
+    <h2 class="h2" data-r style="--i:1">Good vs Bad UX</h2>
+    <p class="lead mt-4" data-r style="--i:2">Real interfaces, same job. Vote before the answer appears.</p>
+
+    <div class="bento mt-6">
+      <!-- Pair 1 -->
+      <div class="c6" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Pair 01 &mdash; A revenue dashboard</div>
+            <span class="chip" data-pair-state="1">Vote</span>
+          </div>
+          <div class="vote" data-vote data-pair="1">
+            <div class="vote__grid">
+              <button class="vote__side" data-side="left" data-correct="true">
+                <span class="vote__label">Left</span>
+                <img src="assets/images/good-revenue-overview.png" alt="Ledgerly revenue overview dashboard: four clear metric cards above a single bar chart">
+              </button>
+              <button class="vote__side" data-side="right" data-correct="false">
+                <span class="vote__label">Right</span>
+                <img src="assets/images/bad-legacy-cockpit.png" alt="Legacy cockpit dashboard: neon metric boxes, yellow and pink table rows, unclear actions">
+              </button>
+            </div>
+            <div class="vote__result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pair 2 -->
+      <div class="c6" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Pair 02 &mdash; A sprint board</div>
+            <span class="chip" data-pair-state="2">Vote</span>
+          </div>
+          <div class="vote" data-vote data-pair="2">
+            <div class="vote__grid">
+              <button class="vote__side" data-side="left" data-correct="true">
+                <span class="vote__label">Left</span>
+                <img src="assets/images/good-sprint-board.png" alt="Linearity sprint board: three calm columns with readable cards, priority chips and owners">
+              </button>
+              <button class="vote__side" data-side="right" data-correct="false">
+                <span class="vote__label">Right</span>
+                <img src="assets/images/bad-tracker-board.png" alt="Tracker board: shouting uppercase headers, stacked coloured tags, unclear card actions">
+              </button>
+            </div>
+            <div class="vote__result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c12" data-r style="--i:5">
+        <div class="card card--pad card--paper">
+          <div class="bento" style="align-items:start">
+            <div class="c5">
+              <div class="h4">Which design is easier to use?</div>
+              <p class="small muted mt-2">The left one &mdash; in both pairs. You already knew. The interesting question is <em>why</em> you knew so fast.</p>
+            </div>
+            <div class="c7">
+              <div class="h4 mb-3">Look for four signals</div>
+              <div class="bento" style="gap:10px">
+                <div class="c6"><div class="signal"><b>Hierarchy</b><span>One thing is clearly first. Everything else waits.</span></div></div>
+                <div class="c6"><div class="signal"><b>Spacing</b><span>Grouped things belong together. Gaps carry meaning.</span></div></div>
+                <div class="c6"><div class="signal"><b>Readability</b><span>Comfortable line length, real contrast, calm type.</span></div></div>
+                <div class="c6"><div class="signal"><b>Accessibility</b><span>Colour is never the only signal. Targets are large.</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:6">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">The prettiest interface is not always the easiest interface.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 4 — AI SLOP ================= -->
+<section class="slide" data-title="AI Slop" data-n="4">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 04 &middot; Recognising the pattern</div>
+    <h2 class="h2" data-r style="--i:1">AI Slop</h2>
+    <p class="lead mt-4" data-r style="--i:2">Four sites. All generated from one lazy prompt. One of them loses your trust in under three seconds.</p>
+
+    <div class="bento mt-6">
+      <div class="c8" data-r style="--i:3">
+        <div class="slop-grid">
+          <div class="mock slop" data-slop="a">
+            <div class="mock__bar"><div class="mock__dots"><i></i><i></i><i></i></div><div class="mock__url">site-a.app</div></div>
+            <div class="mock__body">
+              <div class="slop-a__nav"><span class="slop-a__logo">NEXUS</span><span class="slop-a__links"><i></i><i></i><i></i><i></i><i></i></span><span class="slop-a__btn">Get Started</span></div>
+              <div class="slop-a__hero">
+                <div class="slop-a__h">Revolutionize Your Workflow Today</div>
+                <div class="slop-a__p"></div>
+                <div class="slop-a__ctas"><span class="slop-a__c1">Start Free Trial</span><span class="slop-a__c2">Learn More</span><span class="slop-a__c3">Book Demo</span></div>
+              </div>
+              <div class="slop-a__cards"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="mock slop" data-slop="b">
+            <div class="mock__bar"><div class="mock__dots"><i></i><i></i><i></i></div><div class="mock__url">site-b.app</div></div>
+            <div class="mock__body">
+              <div class="slop-b__nav"><span>FlowState</span><span class="slop-b__pill">v2.0</span></div>
+              <div class="slop-b__hero">
+                <div class="slop-b__h">Unlock Seamless Productivity</div>
+                <div class="slop-b__sub"></div>
+                <div class="slop-b__btn">Get Started Now</div>
+              </div>
+              <div class="slop-b__stats"><div><b>10x</b><span>Faster</span></div><div><b>99%</b><span>Uptime</span></div><div><b>24/7</b><span>Support</span></div></div>
+            </div>
+          </div>
+
+          <div class="mock slop" data-slop="c">
+            <div class="mock__bar"><div class="mock__dots"><i></i><i></i><i></i></div><div class="mock__url">site-c.app</div></div>
+            <div class="mock__body">
+              <div class="slop-c__nav"><span>Welcome to Our Platform</span></div>
+              <div class="slop-c__grid">
+                <i style="background:#FFD6E0"></i><i style="background:#C8E7FF"></i><i style="background:#D9F5C9"></i>
+                <i style="background:#FFE8B8"></i><i style="background:#E5D4FF"></i><i style="background:#FFD6E0"></i>
+                <i style="background:#C8E7FF"></i><i style="background:#D9F5C9"></i><i style="background:#FFE8B8"></i>
+              </div>
+              <div class="slop-c__bar"><span>Sign up</span><span>Learn more</span><span>Contact us</span></div>
+            </div>
+          </div>
+
+          <div class="mock slop" data-slop="d">
+            <div class="mock__bar"><div class="mock__dots"><i></i><i></i><i></i></div><div class="mock__url">site-d.app</div></div>
+            <div class="mock__body">
+              <div class="slop-d__nav"><span>ZENITH</span><span class="slop-d__tag">NEW</span><span class="slop-d__tag">HOT</span></div>
+              <div class="slop-d__hero">
+                <span class="slop-d__badge">LIMITED TIME</span>
+                <div class="slop-d__h">Supercharge Everything</div>
+                <div class="slop-d__row"><span class="slop-d__b1">Buy Now</span><span class="slop-d__b2">Try Free</span><span class="slop-d__b3">Watch Video</span></div>
+              </div>
+              <div class="slop-d__stickers"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c4" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">Which feels least trustworthy?</div>
+            <div class="quiz__opts" style="grid-template-columns:1fr">
+              <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Site A</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">B</span><span>Site B</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="true"><span class="opt__key">C</span><span>Site C</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">D</span><span>Site D</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">Site C &mdash; but they all share the disease</div>
+              <p>Site C has no hierarchy at all: nine equal pastel cards, three competing actions, nothing to read first. When everything shouts equally, nothing is trusted.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card--pad mt-4 card--paper">
+          <div class="h4 mb-3">AI Slop usually contains</div>
+          <ul class="ticklist ticklist--bad">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg><span>Too many colours</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg><span>Inconsistent styles</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg><span>Random spacing</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg><span>No hierarchy</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">AI Slop is not an AI problem. It is a decision-making problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 5 — WHY TASTE MATTERS ================= -->
+<section class="slide" data-title="Why Taste Matters" data-n="5">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 05 &middot; The variable</div>
+    <h2 class="h2" data-r style="--i:1">Why Taste Matters</h2>
+    <p class="lead mt-4" data-r style="--i:2">Same prompt. Same model. Same afternoon. Two completely different results.</p>
+
+    <div class="card card--pad mt-5" data-r style="--i:3">
+      <div class="row gap-3 wrap">
+        <span class="chip chip--kd">The prompt</span>
+        <span class="mono small" style="color:var(--ink-2)">"Build a landing page for a coffee subscription."</span>
+      </div>
+    </div>
+
+    <div class="bento mt-4">
+      <div class="c6" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Website A</div>
+            <span class="chip chip--bad">No direction</span>
+          </div>
+          <div class="mock">
+            <div class="mock__bar"><div class="mock__dots"><i></i><i></i><i></i></div><div class="mock__url">coffee-a.app</div></div>
+            <div class="mock__body">
+              <div class="out-a">
+                <div class="out-a__nav"><span>BeanBox</span><span class="out-a__pill">Home</span><span class="out-a__pill">Plans</span><span class="out-a__pill">About</span></div>
+                <div class="out-a__hero">
+                  <div class="out-a__h">Start Your Coffee Journey Today</div>
+                  <div class="out-a__p"></div>
+                  <div class="out-a__cta">Subscribe Now</div>
+                </div>
+                <div class="out-a__grid"><i></i><i></i><i></i></div>
+                <div class="out-a__cta2">Learn More</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c6" data-r style="--i:5">
+        <div class="card card--pad card--tint">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Website B</div>
+            <span class="chip chip--kd">With direction</span>
+          </div>
+          <div class="mock">
+            <div class="mock__bar"><div class="mock__dots"><i></i><i></i><i></i></div><div class="mock__url">coffee-b.app</div></div>
+            <div class="mock__body">
+              <div class="out-b">
+                <div class="out-b__nav"><span class="out-b__logo">Roast &amp; Ritual</span><span class="out-b__link">Origins</span><span class="out-b__link">Plans</span></div>
+                <div class="out-b__hero">
+                  <div class="out-b__eyebrow">Small-batch &middot; Roasted Tuesdays</div>
+                  <div class="out-b__h">Good coffee, on a schedule you set.</div>
+                  <div class="out-b__p">Pick an origin, pick a rhythm. We handle the rest.</div>
+                  <div class="out-b__row"><span class="out-b__cta">Start my ritual</span><span class="out-b__ghost">See this month's roast</span></div>
+                </div>
+                <div class="out-b__meta"><span>Ethiopia &middot; Yirgacheffe</span><span>Every 2 weeks</span><span>$18</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c12" data-r style="--i:6">
+        <div class="card card--pad">
+          <div class="bento" style="align-items:center">
+            <div class="c6">
+              <div class="quiz" data-quiz>
+                <div class="quiz__q">Why is Website B better?</div>
+                <div class="quiz__opts quiz__opts--2">
+                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Better prompt</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Better taste</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+                </div>
+                <div class="explain" aria-live="polite">
+                  <div class="explain__title">Same prompt. Different direction.</div>
+                  <p>Website B got a real point of view: a name, a voice, a constraint, a hierarchy. <strong>AI follows direction. Direction comes from humans.</strong> The prompt was identical &mdash; the decisions were not.</p>
+                </div>
+              </div>
+            </div>
+            <div class="c6">
+              <div class="h4 mb-3">What direction actually added</div>
+              <ul class="ticklist">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>A name and a voice instead of a category noun</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>One primary action, not three competing ones</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>A restrained palette and a single accent</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>Real specifics &mdash; origin, cadence, price</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:7">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">The same AI can create amazing work or terrible work. Taste is the difference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 6 — CONSTRAINTS ================= -->
+<section class="slide" data-title="Constraints Create Creativity" data-n="6">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 06 &middot; The paradox</div>
+    <h2 class="h2" data-r style="--i:1">Constraints Create Creativity</h2>
+    <p class="lead mt-4" data-r style="--i:2">Two briefs, one button to design. Pick a colour and we will time you.</p>
+
+    <div class="bento mt-6">
+      <div class="c6" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Brief A &mdash; 100 colours</div>
+            <span class="chip" data-timer="a">0.0s</span>
+          </div>
+          <div class="swatch-grid swatch-grid--100" data-swatches="a" role="listbox" aria-label="100 colour choices"></div>
+          <div class="preview mt-4">
+            <span class="preview__btn" data-preview="a">Join the club</span>
+          </div>
+          <p class="small muted mt-3" data-note="a">Pick any colour for the button.</p>
+        </div>
+      </div>
+
+      <div class="c6" data-r style="--i:4">
+        <div class="card card--pad card--tint">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Brief B &mdash; 5 colours</div>
+            <span class="chip chip--kd" data-timer="b">0.0s</span>
+          </div>
+          <div class="swatch-grid swatch-grid--5" data-swatches="b" role="listbox" aria-label="5 colour choices"></div>
+          <div class="preview mt-4">
+            <span class="preview__btn" data-preview="b">Join the club</span>
+          </div>
+          <p class="small muted mt-3" data-note="b">Pick any colour for the button.</p>
+        </div>
+      </div>
+
+      <div class="c12" data-r style="--i:5">
+        <div class="card card--pad">
+          <div class="bento" style="align-items:center">
+            <div class="c6">
+              <div class="quiz" data-quiz>
+                <div class="quiz__q">Which is easier to design with?</div>
+                <div class="quiz__opts quiz__opts--2">
+                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>100 choices</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="true"><span class="opt__key">B</span><span>5 choices</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+                </div>
+                <div class="explain" aria-live="polite">
+                  <div class="explain__title">You felt it, didn't you?</div>
+                  <p>With 100 colours you compare, second-guess, and stall. With 5 you decide in a breath. <strong>Creative professionals use limitations to make decisions faster</strong> &mdash; a palette is not a cage, it is a shortcut.</p>
+                </div>
+              </div>
+            </div>
+            <div class="c6">
+              <div class="h4 mb-3">Why constraints work</div>
+              <ul class="ticklist">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>They remove the decisions that do not matter</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>They make inconsistency visible immediately</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>They give you a reason to say no</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:6">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Unlimited choices create anxiety. Constraints create clarity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 7 — VISUAL DIRECTION ================= -->
+<section class="slide" data-title="Visual Direction" data-n="7">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 07 &middot; The order of operations</div>
+    <h2 class="h2" data-r style="--i:1">Visual Direction</h2>
+    <p class="lead mt-4" data-r style="--i:2">Four layers, bottom to top. Most people start at the top and wonder why it looks generic. Click a layer.</p>
+
+    <div class="bento mt-6">
+      <div class="c6" data-r style="--i:3">
+        <div class="pyr" data-pyr>
+          <button class="pyr__l" data-layer="components" style="--w:46%">
+            <span class="pyr__n">04</span><span class="pyr__t">Components</span><span class="pyr__s">Buttons, cards, inputs</span>
+          </button>
+          <button class="pyr__l" data-layer="system" style="--w:62%">
+            <span class="pyr__n">03</span><span class="pyr__t">Design System</span><span class="pyr__s">Tokens, rules, reusable parts</span>
+          </button>
+          <button class="pyr__l" data-layer="mood" style="--w:78%">
+            <span class="pyr__n">02</span><span class="pyr__t">Mood Board</span><span class="pyr__s">Feeling, references, texture</span>
+          </button>
+          <button class="pyr__l is-on" data-layer="language" style="--w:94%">
+            <span class="pyr__n">01</span><span class="pyr__t">Design Language</span><span class="pyr__s">The words you design with</span>
+          </button>
+        </div>
+        <p class="small muted mt-4">Read it from the bottom. Every layer inherits the one below it.</p>
+      </div>
+
+      <div class="c6" data-r style="--i:4">
+        <div class="card card--pad" data-pyr-panel aria-live="polite">
+          <div class="h4" data-pyr-kicker>Layer 01</div>
+          <h3 class="h3 mt-2" data-pyr-title>Design Language</h3>
+          <p class="mt-3" style="color:var(--ink-2);font-size:15px" data-pyr-body>The vocabulary you use to describe what you want. "Japandi", "editorial", "calm", "high-contrast". Without words, you cannot direct anything &mdash; you can only hope.</p>
+          <div class="hr mt-4 mb-4"></div>
+          <div class="h4 mb-3">Ask at this layer</div>
+          <ul class="ticklist" data-pyr-list>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-question"/></svg><span>Which two styles are we blending?</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-question"/></svg><span>What three adjectives describe the feeling?</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-question"/></svg><span>What is this deliberately not?</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Before choosing components, choose a direction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 8 — DESIGN LANGUAGE ================= -->
+<section class="slide" data-title="Design Language" data-n="8">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 08 &middot; Vocabulary</div>
+    <h2 class="h2" data-r style="--i:1">Design Language</h2>
+    <p class="lead mt-4" data-r style="--i:2">Eight styles, eight different worlds. Click one to see what it says and how to prompt for it.</p>
+
+    <div class="bento mt-6">
+      <div class="c8" data-r style="--i:3">
+        <div class="style-grid" data-styles>
+          <button class="style-card" data-style="artdeco">
+            <span class="style-card__art style-artdeco"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Art Deco</span>
+          </button>
+          <button class="style-card is-on" data-style="japandi">
+            <span class="style-card__art style-japandi"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Japandi</span>
+          </button>
+          <button class="style-card" data-style="bauhaus">
+            <span class="style-card__art style-bauhaus"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Bauhaus</span>
+          </button>
+          <button class="style-card" data-style="bento">
+            <span class="style-card__art style-bento"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Bento</span>
+          </button>
+          <button class="style-card" data-style="glass">
+            <span class="style-card__art style-glass"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Glassmorphism</span>
+          </button>
+          <button class="style-card" data-style="brutal">
+            <span class="style-card__art style-brutal"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Neo-Brutalism</span>
+          </button>
+          <button class="style-card" data-style="lightacad">
+            <span class="style-card__art style-lightacad"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Light Academia</span>
+          </button>
+          <button class="style-card" data-style="darkacad">
+            <span class="style-card__art style-darkacad"><i></i><i></i><i></i></span>
+            <span class="style-card__t">Dark Academia</span>
+          </button>
+        </div>
+        <p class="small muted mt-3">Derived from the UX Planet design-style reference &mdash; see Resources.</p>
+      </div>
+
+      <div class="c4" data-r style="--i:4">
+        <div class="card card--pad" data-style-panel aria-live="polite">
+          <div class="h4 muted" data-style-kicker>Style</div>
+          <h3 class="h3 mt-2" data-style-title>Japandi</h3>
+          <p class="mt-3" style="font-size:15px;color:var(--ink-2)" data-style-body>Japanese minimalism meets Scandinavian warmth. Low furniture, natural materials, generous empty space, muted earth tones.</p>
+          <div class="row wrap gap-2 mt-4" data-style-tags>
+            <span class="chip">calm</span><span class="chip">warm minimal</span><span class="chip">organic</span>
+          </div>
+          <div class="hr mt-4 mb-3"></div>
+          <div class="h4 mb-2">Prompt fragment</div>
+          <div class="code"><pre style="padding:12px 14px;font-size:11.5px"><span class="s">"Japandi: warm neutral palette, low-density layout, soft rounded forms, natural textures, generous whitespace."</span></pre></div>
+        </div>
+      </div>
+
+      <div class="c12" data-r style="--i:5">
+        <div class="card card--pad">
+          <div class="bento" style="align-items:center">
+            <div class="c6">
+              <div class="quiz" data-quiz>
+                <div class="quiz__q">A meditation app for women. Which style?</div>
+                <div class="quiz__opts quiz__opts--4">
+                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Cybercore</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Japandi</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+                  <button class="opt" data-correct="false"><span class="opt__key">C</span><span>Brutalism</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="false"><span class="opt__key">D</span><span>Graffiti</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="explain" aria-live="polite">
+                  <div class="explain__title">Japandi</div>
+                  <p>Japandi communicates <strong>calmness, simplicity, and mindfulness</strong> &mdash; exactly what a meditation product must promise before it says a single word. Cybercore would fight the product's entire purpose.</p>
+                </div>
+              </div>
+            </div>
+            <div class="c6">
+              <div class="h4 mb-3">The rule</div>
+              <p style="font-family:var(--font-display);font-size:24px;line-height:1.25">Style is not decoration you add at the end. It is the <em class="accent">meaning</em> the interface carries before anyone reads it.</p>
+              <p class="small muted mt-3">Name the style, and half your layout decisions are already made.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:6">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Design styles are vocabulary. Better vocabulary creates better AI results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 9 — MOOD BOARD BUILDER ================= -->
+<section class="slide" data-title="Mood Board Builder" data-n="9">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 09 &middot; Hands on</div>
+    <h2 class="h2" data-r style="--i:1">Mood Board Builder</h2>
+    <p class="lead mt-4" data-r style="--i:2">Drag tiles onto the board &mdash; or just click them. Build a direction, then judge the feeling it creates.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Your board</div>
+            <button class="btn btn--ghost btn--sm" data-board-reset>Clear board</button>
+          </div>
+          <div class="board" data-board aria-label="Mood board drop zone"></div>
+          <p class="small muted mt-3" data-board-count>0 of 8 slots filled</p>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="h4 mb-3">Tile tray</div>
+          <div class="tray" data-tray></div>
+          <p class="small muted mt-3">Colours, type, textures and UI fragments.</p>
+        </div>
+      </div>
+
+      <div class="c12" data-r style="--i:5">
+        <div class="card card--pad">
+          <div class="bento" style="align-items:center">
+            <div class="c6">
+              <div class="quiz" data-quiz>
+                <div class="quiz__q">What feeling does this mood board create?</div>
+                <div class="quiz__opts quiz__opts--4">
+                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Chaos</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="false"><span class="opt__key">B</span><span>Luxury</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="true"><span class="opt__key">C</span><span>Calm</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+                  <button class="opt" data-correct="false"><span class="opt__key">D</span><span>Speed</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="explain" aria-live="polite">
+                  <div class="explain__title">Calm</div>
+                  <p>Soft neutrals, low contrast, wide spacing, rounded forms, natural texture. <strong>Mood boards communicate emotional direction</strong> &mdash; they are the fastest way to agree on a feeling before anyone argues about a pixel.</p>
+                </div>
+              </div>
+            </div>
+            <div class="c6">
+              <div class="h4 mb-3">The one question a mood board answers</div>
+              <p style="font-family:var(--font-display);font-size:26px;line-height:1.2">&ldquo;How should users <em class="accent">feel</em>?&rdquo;</p>
+              <p class="small muted mt-3">Not "what should it look like" &mdash; that comes later, and it follows from the feeling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:6">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Mood boards answer: &ldquo;How should users feel?&rdquo;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 10 — DESIGN SYSTEMS ================= -->
+<section class="slide" data-title="Design Systems" data-n="10">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 10 &middot; Scale</div>
+    <h2 class="h2" data-r style="--i:1">Design Systems</h2>
+    <p class="lead mt-4" data-r style="--i:2">Lego does not ask you to invent a brick. It gives you a small set that always fits.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="h4 mb-4">Snap the bricks together</div>
+          <div class="lego" data-lego>
+            <div class="lego__stack">
+              <div class="lego__row">
+                <button class="brick brick--kd" data-brick="colour" style="--bw:26%"><span>Colour</span></button>
+                <button class="brick brick--ink" data-brick="type" style="--bw:22%"><span>Type</span></button>
+                <button class="brick brick--paper" data-brick="space" style="--bw:18%"><span>Space</span></button>
+                <button class="brick brick--kd2" data-brick="radius" style="--bw:18%"><span>Radius</span></button>
+              </div>
+              <div class="lego__row">
+                <button class="brick brick--outline" data-brick="button" style="--bw:34%"><span>Button</span></button>
+                <button class="brick brick--outline" data-brick="card" style="--bw:30%"><span>Card</span></button>
+                <button class="brick brick--outline" data-brick="input" style="--bw:26%"><span>Input</span></button>
+              </div>
+              <div class="lego__row">
+                <button class="brick brick--ghost" data-brick="page" style="--bw:100%"><span>A whole page</span></button>
+              </div>
+            </div>
+            <div class="lego__out" data-lego-out aria-live="polite">
+              <div class="lego__hint">Click a brick to see what it standardises.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">Which belongs inside a design system?</div>
+            <div class="quiz__opts quiz__opts--2">
+              <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Colours</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">B</span><span>Typography</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">C</span><span>Components</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="true"><span class="opt__key">D</span><span>All above</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">All above</div>
+              <p>Colours, typography and components are all <strong>decisions worth standardising</strong>. A system is not a component library &mdash; it is the set of decisions you refuse to re-litigate on every screen.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card--pad mt-4 card--paper">
+          <div class="h4 mb-3">What a system buys you</div>
+          <ul class="ticklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>New screens inherit quality instead of starting at zero</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>AI output stays on-brand because the rules exist</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>Fixing a token fixes it everywhere</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Consistency beats creativity when scaling products.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 11 — WHY TAILWIND WINS ================= -->
+<section class="slide" data-title="Why Tailwind Wins" data-n="11">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 11 &middot; Structure</div>
+    <h2 class="h2" data-r style="--i:1">Why Tailwind Wins</h2>
+    <p class="lead mt-4" data-r style="--i:2">Same card, two implementations. Toggle and read the code as an AI would.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="seg" role="tablist" aria-label="Implementation">
+            <button class="seg__btn" role="tab" aria-selected="false" data-tw="messy">
+              <span class="seg__k">A</span><span>Messy CSS</span>
+            </button>
+            <button class="seg__btn is-on" role="tab" aria-selected="true" data-tw="tailwind">
+              <span class="seg__k">B</span><span>Tailwind</span>
+            </button>
+          </div>
+
+          <div class="code mt-4">
+            <div class="code__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span data-tw-file>card.tsx</span></div>
+            <pre data-tw-code></pre>
+          </div>
+          <p class="small muted mt-3" data-tw-note></p>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="h4 mb-3">The rendered result</div>
+          <div class="tw-preview">
+            <div class="tw-card">
+              <div class="tw-card__eyebrow">Small batch</div>
+              <div class="tw-card__title">Ethiopia Yirgacheffe</div>
+              <div class="tw-card__meta">Floral &middot; Bergamot &middot; Light roast</div>
+              <div class="tw-card__row"><span class="tw-card__price">$18</span><span class="tw-card__btn">Add to box</span></div>
+            </div>
+          </div>
+          <p class="small muted mt-3">Identical pixels. Completely different code.</p>
+        </div>
+      </div>
+
+      <div class="c12" data-r style="--i:5">
+        <div class="card card--pad">
+          <div class="bento" style="align-items:center">
+            <div class="c6">
+              <div class="quiz" data-quiz>
+                <div class="quiz__q">Which is easier for AI?</div>
+                <div class="quiz__opts quiz__opts--2">
+                  <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Random CSS</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+                  <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Tailwind</span>
+                    <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+                </div>
+                <div class="explain" aria-live="polite">
+                  <div class="explain__title">Tailwind</div>
+                  <p><strong>Predictable structure produces better AI output.</strong> In messy CSS the model must guess your class names, your cascade, your file layout. In Tailwind the vocabulary is fixed, visible and local &mdash; so the model spends its attention on design instead of archaeology.</p>
+                </div>
+              </div>
+            </div>
+            <div class="c6">
+              <div class="h4 mb-3">But be clear about what it is</div>
+              <p style="font-family:var(--font-display);font-size:24px;line-height:1.25">Tailwind is not design. Tailwind is <em class="accent">structure</em>.</p>
+              <p class="small muted mt-3">It will not make a page beautiful. It will make the beautiful version reachable &mdash; and reproducible by a model.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:6">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Tailwind is not design. Tailwind is structure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 12 — DESIGN.md ================= -->
+<section class="slide" data-title="DESIGN.md" data-n="12">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 12 &middot; File 01</div>
+    <h2 class="h2" data-r style="--i:1">DESIGN.md</h2>
+    <p class="lead mt-4" data-r style="--i:2">The file that carries your taste into every future conversation with a model.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="code">
+          <div class="code__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>DESIGN.md</span></div>
+<pre><span class="c"># Design Direction</span>
+
+<span class="k">## Language</span>
+Light Academia &times; Japandi &times; Bento.
+Warm, quiet, premium. Never cute, never corporate.
+
+<span class="k">## Palette</span>
+<span class="n">--kd-primary</span>  <span class="s">#C9A0DC</span>   <span class="c">/* Dusty Lavender. The only accent. */</span>
+<span class="n">--paper</span>       <span class="s">#FBF9F6</span>
+<span class="n">--ink</span>         <span class="s">#1E1B18</span>
+<span class="c">/* No pure black. No second accent. */</span>
+
+<span class="k">## Typography</span>
+Display  Instrument Serif, tight tracking
+Body     Instrument Sans, 16px, 1.6 line-height
+Mono     Geist Mono, for code and data only
+
+<span class="k">## Rules</span>
+<span class="p">1.</span> One accent colour. Lavender is a guest, not a host.
+<span class="p">2.</span> Space is a feature. If it feels crowded, remove something.
+<span class="p">3.</span> No gradient text. No neon. No decorative motion.
+<span class="p">4.</span> Motion is 300ms or less, and only for meaning.
+
+<span class="k">## Avoid</span>
+Generic SaaS purple-blue, stock-photo heroes,
+centred everything, three equal cards in a row.</pre>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">What does DESIGN.md preserve?</div>
+            <div class="quiz__opts" style="grid-template-columns:1fr">
+              <button class="opt" data-correct="false"><span class="opt__key">A</span><span>Installation guide</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="true"><span class="opt__key">B</span><span>Taste</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">C</span><span>Database config</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">Taste</div>
+              <p>DESIGN.md helps AI understand <strong>visual direction</strong>. Without it, every new session starts from the model's average taste &mdash; which is exactly the average of everything, and therefore nothing.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card--pad mt-4 card--paper">
+          <div class="h4 mb-3">What to put in it</div>
+          <ul class="ticklist">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>Palette with real hex values, not adjectives</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>Type scale and exact families</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>Rules and anti-rules, in plain language</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span>References that show the feeling</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">DESIGN.md teaches AI what &ldquo;good&rdquo; looks like.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 13 — README.md ================= -->
+<section class="slide" data-title="README.md" data-n="13">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 13 &middot; File 02</div>
+    <h2 class="h2" data-r style="--i:1">README.md</h2>
+    <p class="lead mt-4" data-r style="--i:2">The file that explains the project to the person who just opened it &mdash; including you, in six months.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="code">
+          <div class="code__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>README.md</span></div>
+<pre><span class="c"># KD Vibe Coding Deck</span>
+
+An interactive 20-page session on developing design
+taste for AI-assisted building.
+
+<span class="k">## Install</span>
+<span class="n">git clone</span> https://github.com/kd/vibe-coding-deck
+<span class="n">cd</span> vibe-coding-deck
+<span class="n">npm install</span>
+
+<span class="k">## Run</span>
+<span class="n">npm run dev</span>      <span class="c"># http://localhost:3000</span>
+<span class="n">npm run build</span>    <span class="c"># static output in dist/</span>
+
+<span class="k">## Structure</span>
+<span class="p">/</span>slides      one file per page
+<span class="p">/</span>assets      brand, images, fonts
+<span class="p">/</span>DESIGN.md   visual direction
+<span class="p">/</span>AGENT.md    rules for AI tooling
+
+<span class="k">## Requirements</span>
+Node 18 or later.</pre>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">Where do installation instructions belong?</div>
+            <div class="quiz__opts" style="grid-template-columns:1fr">
+              <button class="opt" data-correct="true"><span class="opt__key">A</span><span>README</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">B</span><span>DESIGN</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">C</span><span>AGENT</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">README</div>
+              <p>README explains projects to <strong>humans</strong>: what it is, how to install it, how to run it, how it is organised. It answers the questions a person asks in the first five minutes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card--pad mt-4 card--paper">
+          <div class="h4 mb-3">The three files, side by side</div>
+          <dl class="kv">
+            <dt>README.md</dt><dd>For humans. What and how to run.</dd>
+            <dt>DESIGN.md</dt><dd>For taste. What good looks like.</dd>
+            <dt>AGENT.md</dt><dd>For AI. How to behave here.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">README explains the project to humans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 14 — AGENT.md ================= -->
+<section class="slide" data-title="AGENT.md" data-n="14">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 14 &middot; File 03</div>
+    <h2 class="h2" data-r style="--i:1">AGENT.md</h2>
+    <p class="lead mt-4" data-r style="--i:2">The file that tells an AI how to work inside your project without being asked twice.</p>
+
+    <div class="bento mt-6">
+      <div class="c7" data-r style="--i:3">
+        <div class="code">
+          <div class="code__bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>AGENT.md</span></div>
+<pre><span class="c"># Agent Instructions</span>
+
+<span class="k">## Stack</span>
+Use Tailwind. Avoid Bootstrap.
+React with server components by default.
+
+<span class="k">## Before you write code</span>
+Read DESIGN.md first. It is the source of truth
+for anything visual. Do not override it.
+
+<span class="k">## Do</span>
+<span class="p">-</span> Reuse existing tokens before adding new ones
+<span class="p">-</span> Keep components small and single-purpose
+<span class="p">-</span> Ask when a decision changes the design language
+
+<span class="k">## Do not</span>
+<span class="p">-</span> Introduce a second accent colour
+<span class="p">-</span> Add a dependency without asking
+<span class="p">-</span> Use placeholder images or lorem ipsum
+
+<span class="k">## Verify</span>
+Run the build before reporting a task complete.</pre>
+        </div>
+      </div>
+
+      <div class="c5" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="quiz" data-quiz>
+            <div class="quiz__q">Where does this belong? &mdash; "Use Tailwind. Avoid Bootstrap."</div>
+            <div class="quiz__opts" style="grid-template-columns:1fr">
+              <button class="opt" data-correct="false"><span class="opt__key">A</span><span>README.md</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="false"><span class="opt__key">B</span><span>DESIGN.md</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-x"/></svg></button>
+              <button class="opt" data-correct="true"><span class="opt__key">C</span><span>AGENT.md</span>
+                <svg class="opt__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></button>
+            </div>
+            <div class="explain" aria-live="polite">
+              <div class="explain__title">AGENT.md</div>
+              <p>Agent instructions belong in AGENT.md. A human reading the README does not need to know which CSS framework the model is allowed to use &mdash; but the model absolutely does.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card card--pad mt-4 card--paper">
+          <div class="h4 mb-3">Why it matters</div>
+          <p class="small" style="color:var(--ink-2)">Every time you re-explain a constraint, you spend attention you could have spent on design. AGENT.md is where a constraint goes to become permanent.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">AGENT.md explains the project to AI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 15 — WORKFLOW ================= -->
+<section class="slide" data-title="The Vibe Coding Workflow" data-n="15">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 15 &middot; The whole loop</div>
+    <h2 class="h2" data-r style="--i:1">Modern Vibe Coding Workflow</h2>
+    <p class="lead mt-4" data-r style="--i:2">Ten steps. Notice where the first four sit &mdash; none of them involve code.</p>
+
+    <div class="tl mt-6" data-tl data-r style="--i:3">
+      <button class="tl__step is-on" data-step="spec"><span class="tl__n">01</span><span class="tl__t">Specification</span></button>
+      <button class="tl__step" data-step="questions"><span class="tl__n">02</span><span class="tl__t">Questions</span></button>
+      <button class="tl__step" data-step="mood"><span class="tl__n">03</span><span class="tl__t">Mood Board</span></button>
+      <button class="tl__step" data-step="refs"><span class="tl__n">04</span><span class="tl__t">Visual Reference</span></button>
+      <button class="tl__step" data-step="designmd"><span class="tl__n">05</span><span class="tl__t">DESIGN.md</span></button>
+      <button class="tl__step" data-step="stitch"><span class="tl__n">06</span><span class="tl__t">Google Stitch</span></button>
+      <button class="tl__step" data-step="v0"><span class="tl__n">07</span><span class="tl__t">V0</span></button>
+      <button class="tl__step" data-step="vibe"><span class="tl__n">08</span><span class="tl__t">Vibe Coding</span></button>
+      <button class="tl__step" data-step="deploy"><span class="tl__n">09</span><span class="tl__t">Deploy</span></button>
+      <button class="tl__step" data-step="showcase"><span class="tl__n">10</span><span class="tl__t">KD Showcase</span></button>
+    </div>
+
+    <div class="card card--pad mt-4" data-tl-panel aria-live="polite" data-r style="--i:4">
+      <div class="bento" style="align-items:center">
+        <div class="c4">
+          <div class="chip chip--kd" data-tl-phase>Direction</div>
+          <h3 class="h3 mt-3" data-tl-title>Specification</h3>
+        </div>
+        <div class="c8">
+          <p style="font-size:16px;color:var(--ink-2)" data-tl-body>Write down what you are building and who it is for, in plain sentences. This is the artefact every later step is measured against &mdash; and the one that stops you building the wrong thing beautifully.</p>
+          <p class="small muted mt-3" data-tl-out>Output: a one-page brief you would be happy to hand to a stranger.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row wrap gap-3 mt-5" data-r style="--i:5">
+      <span class="chip">Steps 01&ndash;05 &middot; Direction</span>
+      <span class="chip">Steps 06&ndash;08 &middot; Building</span>
+      <span class="chip">Steps 09&ndash;10 &middot; Shipping</span>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:6">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Professionals do not start with coding. They start with direction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 16 — ASK BETTER QUESTIONS ================= -->
+<section class="slide" data-title="Ask Better Questions" data-n="16">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 16 &middot; Before you build</div>
+    <h2 class="h2" data-r style="--i:1">Ask Better Questions</h2>
+    <p class="lead mt-4" data-r style="--i:2">Six questions. Answer them honestly and half the design work is already done.</p>
+
+    <div class="qgrid mt-6" data-qgrid data-r style="--i:3">
+      <button class="qcard is-on" data-q="who">
+        <span class="qcard__n">01</span>
+        <span class="qcard__t">Who is it for?</span>
+        <span class="qcard__a">A named person, not a demographic. "A woman in her first year of a tech job, working nights."</span>
+      </button>
+      <button class="qcard" data-q="do">
+        <span class="qcard__n">02</span>
+        <span class="qcard__t">What should users do?</span>
+        <span class="qcard__a">One verb. Book a session. Find a mentor. If there are three, you have three products.</span>
+      </button>
+      <button class="qcard" data-q="feel">
+        <span class="qcard__n">03</span>
+        <span class="qcard__t">How should it feel?</span>
+        <span class="qcard__a">Adjectives with edges. "Calm and credible" is usable. "Nice" is not.</span>
+      </button>
+      <button class="qcard" data-q="avoid">
+        <span class="qcard__n">04</span>
+        <span class="qcard__t">What should we avoid?</span>
+        <span class="qcard__a">The anti-brief. "No stock photos, no purple gradients, no jargon."</span>
+      </button>
+      <button class="qcard" data-q="refs">
+        <span class="qcard__n">05</span>
+        <span class="qcard__t">What references should inspire it?</span>
+        <span class="qcard__a">Three concrete links or images. References beat imagination, every time.</span>
+      </button>
+      <button class="qcard" data-q="limits">
+        <span class="qcard__n">06</span>
+        <span class="qcard__t">What constraints should exist?</span>
+        <span class="qcard__a">Five colours. Two typefaces. One accent. Constraints are what make it yours.</span>
+      </button>
+    </div>
+
+    <div class="card card--pad mt-4" data-q-panel aria-live="polite" data-r style="--i:4">
+      <div class="row between gap-3 wrap mb-3">
+        <div class="h4">Weak answer vs strong answer</div>
+        <span class="chip chip--kd" data-q-label>01 &middot; Who is it for?</span>
+      </div>
+      <div class="bento" style="gap:12px">
+        <div class="c6">
+          <div class="ans ans--bad">
+            <div class="ans__tag">Weak</div>
+            <p data-q-weak>"Everyone who wants to learn."</p>
+          </div>
+        </div>
+        <div class="c6">
+          <div class="ans ans--good">
+            <div class="ans__tag">Strong</div>
+            <p data-q-strong>"A woman in her first year of a tech job, working nights, who needs a mentor in the same field and has twenty minutes."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">The quality of your output depends on the quality of your questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 17 — FINAL TASTE CHALLENGE ================= -->
+<section class="slide" data-title="Final Taste Challenge" data-n="17">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 17 &middot; Your turn</div>
+    <h2 class="h2" data-r style="--i:1">Final Taste Challenge</h2>
+    <p class="lead mt-4" data-r style="--i:2">The brief: build a <strong>mentorship platform for women entering tech</strong>. Make four decisions. Watch what they add up to.</p>
+
+    <div class="bento mt-6">
+      <div class="c5" data-r style="--i:3">
+        <div class="card card--pad">
+          <div class="pick" data-pick="style">
+            <div class="pick__label">01 &middot; Style</div>
+            <div class="pick__opts">
+              <button class="pick__o" data-v="0">Cybercore</button>
+              <button class="pick__o is-on" data-v="1">Japandi</button>
+              <button class="pick__o" data-v="2">Neo-Brutalism</button>
+              <button class="pick__o" data-v="3">Dark Academia</button>
+            </div>
+          </div>
+          <div class="hr mt-4 mb-4"></div>
+          <div class="pick" data-pick="colour">
+            <div class="pick__label">02 &middot; Colour</div>
+            <div class="pick__opts pick__opts--sw">
+              <button class="pick__o pick__o--sw" data-v="0" style="--sw:#8B5CF6" aria-label="Neon purple"></button>
+              <button class="pick__o pick__o--sw is-on" data-v="1" style="--sw:#C9A0DC" aria-label="Dusty lavender"></button>
+              <button class="pick__o pick__o--sw" data-v="2" style="--sw:#22C55E" aria-label="Signal green"></button>
+              <button class="pick__o pick__o--sw" data-v="3" style="--sw:#0EA5E9" aria-label="Tech blue"></button>
+              <button class="pick__o pick__o--sw" data-v="4" style="--sw:#F97316" aria-label="Orange"></button>
+            </div>
+          </div>
+          <div class="hr mt-4 mb-4"></div>
+          <div class="pick" data-pick="type">
+            <div class="pick__label">03 &middot; Typography</div>
+            <div class="pick__opts">
+              <button class="pick__o" data-v="0">Mono everywhere</button>
+              <button class="pick__o is-on" data-v="1">Serif display + Sans body</button>
+              <button class="pick__o" data-v="2">All caps, heavy</button>
+              <button class="pick__o" data-v="3">Three families</button>
+            </div>
+          </div>
+          <div class="hr mt-4 mb-4"></div>
+          <div class="pick" data-pick="mood">
+            <div class="pick__label">04 &middot; Mood board</div>
+            <div class="pick__opts">
+              <button class="pick__o" data-v="0">Neon + grid lines</button>
+              <button class="pick__o is-on" data-v="1">Warm neutrals + texture</button>
+              <button class="pick__o" data-v="2">High contrast posters</button>
+              <button class="pick__o" data-v="3">Mixed, no thread</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c7" data-r style="--i:4">
+        <div class="card card--pad">
+          <div class="row between gap-3 mb-3">
+            <div class="h4">Live preview</div>
+            <span class="chip" data-fc-state>Mentorship platform</span>
+          </div>
+          <div class="fc" data-fc>
+            <div class="fc__nav">
+              <span class="fc__logo" data-fc-logo>Meridian</span>
+              <span class="fc__links"><i></i><i></i><i></i></span>
+            </div>
+            <div class="fc__hero">
+              <div class="fc__eyebrow" data-fc-eyebrow>For women entering tech</div>
+              <div class="fc__h" data-fc-h>Find a mentor who has already walked your next step.</div>
+              <div class="fc__p" data-fc-p>Twenty-minute sessions with women working in the field you are aiming for. No cold outreach, no awkward asking.</div>
+              <div class="fc__row">
+                <span class="fc__cta" data-fc-cta>Find my mentor</span>
+                <span class="fc__ghost">How it works</span>
+              </div>
+            </div>
+            <div class="fc__cards">
+              <div class="fc__card"><b>Ada</b><span>Backend &middot; 6 yrs</span></div>
+              <div class="fc__card"><b>Priya</b><span>Design &middot; 4 yrs</span></div>
+              <div class="fc__card"><b>Mei</b><span>Data &middot; 8 yrs</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card--pad mt-4" data-fc-score>
+          <div class="bento" style="align-items:center">
+            <div class="c5">
+              <div class="h4 muted">Final AI analysis</div>
+              <div class="score mt-2">
+                <div class="score__num"><span data-score-num>87</span><small>/100</small></div>
+                <div class="score__bar"><i data-score-bar style="width:87%"></i></div>
+                <div class="score__level" data-score-level>Vibe Architect</div>
+              </div>
+            </div>
+            <div class="c7">
+              <div class="h4 mb-3">What it noticed</div>
+              <ul class="ticklist" data-score-notes></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">Key takeaway</div>
+        <p class="takeaway__text">Great vibe coders do not start with prompts. They start with references, constraints, and direction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 18 — RESOURCES ================= -->
+<section class="slide" data-title="Resources" data-n="18">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Page 18 &middot; Keep going</div>
+    <h2 class="h2" data-r style="--i:1">Resources</h2>
+    <p class="lead mt-4" data-r style="--i:2">Where to look when you need a reference, a vocabulary, or a tool that already knows the rules.</p>
+
+    <div class="bento mt-6">
+      <div class="c12" data-r style="--i:3">
+        <div class="h4 mb-3">Gallery of UI/UX made by KD Ambassadors</div>
+        <div class="bento" style="gap:14px">
+          <a class="res-card c6" href="https://c-fu.github.io/kracked_designs/" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip chip--kd">Ambassador</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg>
+            </div>
+            <div class="res-card__t">C-Fu</div>
+            <p class="res-card__d">Kracked Designs &mdash; a working gallery of interface work to study, not just scroll past.</p>
+            <span class="res-card__url">c-fu.github.io/kracked_designs</span>
+          </a>
+          <a class="res-card c6" href="https://kdmirah-studio.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip chip--kd">Ambassador</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg>
+            </div>
+            <div class="res-card__t">Miaaa</div>
+            <p class="res-card__d">KD Mirah Studio &mdash; a live studio site. Notice the pacing, not just the palette.</p>
+            <span class="res-card__url">kdmirah-studio.vercel.app</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="c12 mt-4" data-r style="--i:4">
+        <div class="h4 mb-3">External</div>
+        <div class="bento" style="gap:14px">
+          <a class="res-card c4" href="https://uxplanet.org/50-design-styles-every-designer-should-know-for-better-prompting-56c09d55db62" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip">Article</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-book"/></svg>
+            </div>
+            <div class="res-card__t">50 Design Styles</div>
+            <p class="res-card__d">The vocabulary reference behind Page 08. Every style, named and described for better prompting.</p>
+            <span class="res-card__url">uxplanet.org</span>
+          </a>
+
+          <a class="res-card c4" href="https://www.cosmos.so/" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip">Reference</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-search"/></svg>
+            </div>
+            <div class="res-card__t">Cosmos</div>
+            <p class="res-card__d">Beyond Pinterest. Curated collections with far less algorithm and far more intent.</p>
+            <span class="res-card__url">cosmos.so</span>
+          </a>
+
+          <a class="res-card c4" href="https://archive.org/" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip">Library</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-layers"/></svg>
+            </div>
+            <div class="res-card__t">Internet Archive</div>
+            <p class="res-card__d">Millions of free texts, magazines and annual reports. Search Coca-Cola or National Geographic &mdash; and study the <strong>layout</strong>, because layout is where inspiration actually lives.</p>
+            <span class="res-card__url">archive.org</span>
+          </a>
+
+          <a class="res-card c12" href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">
+            <div class="res-card__top">
+              <span class="chip chip--kd">Tool &middot; install locally</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-rocket"/></svg>
+            </div>
+            <div class="res-card__t">ui-ux-pro-max-skill</div>
+            <p class="res-card__d">The most well-known UI/UX skill on GitHub. Install it on your own machine and it teaches your AI tooling the same rules you are learning in this session.</p>
+            <span class="res-card__url">github.com/nextlevelbuilder/ui-ux-pro-max-skill</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway mt-6" data-r style="--i:5">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bulb"/></svg></div>
+      <div>
+        <div class="takeaway__label">How to use these</div>
+        <p class="takeaway__text">Do not collect references. Steal one decision from each &mdash; a margin, a type pairing, a way of grouping &mdash; and write it into DESIGN.md.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 19 — FINAL MASTER DESIGN.md ================= -->
+<section class="slide" data-title="The 10 Rules" data-n="19">
+  <div class="slide__inner">
+    <div class="eyebrow" data-r style="--i:0">Final master DESIGN.md</div>
+    <h2 class="h2" data-r style="--i:1">The 10 Rules of Vibe Coding</h2>
+
+    <div class="rules mt-6" data-r style="--i:2">
+      <div class="rule"><span class="rule__n">01</span><span class="rule__t">Taste beats prompting.</span></div>
+      <div class="rule"><span class="rule__n">02</span><span class="rule__t">References beat imagination.</span></div>
+      <div class="rule"><span class="rule__n">03</span><span class="rule__t">Mood boards beat assumptions.</span></div>
+      <div class="rule"><span class="rule__n">04</span><span class="rule__t">Constraints improve creativity.</span></div>
+      <div class="rule"><span class="rule__n">05</span><span class="rule__t">Design language creates identity.</span></div>
+      <div class="rule"><span class="rule__n">06</span><span class="rule__t">Design systems create consistency.</span></div>
+      <div class="rule"><span class="rule__n">07</span><span class="rule__t">Tailwind creates structure.</span></div>
+      <div class="rule"><span class="rule__n">08</span><span class="rule__t">DESIGN.md preserves taste.</span></div>
+      <div class="rule"><span class="rule__n">09</span><span class="rule__t">AGENT.md preserves execution.</span></div>
+      <div class="rule"><span class="rule__n">10</span><span class="rule__t">Shipping creates growth.</span></div>
+    </div>
+
+    <div class="takeaway takeaway--dark mt-6" data-r style="--i:3">
+      <div class="takeaway__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sparkle"/></svg></div>
+      <div>
+        <div class="takeaway__label">Closing</div>
+        <p class="takeaway__text">AI is no longer the bottleneck. The bottleneck is your ability to recognise good design.</p>
+        <p class="mt-3" style="font-family:var(--font-display);font-size:clamp(20px,2.2vw,28px);color:var(--kd-300);line-height:1.2">The future belongs to people with taste.</p>
+      </div>
+    </div>
+
+    <div class="row wrap gap-3 mt-6 between" data-r style="--i:4">
+      <img src="assets/brand/kd-wordmark-tight.svg" alt="KD" style="height:30px;width:auto;opacity:.9">
+      <div class="row gap-3 wrap">
+        <button class="btn btn--ghost" data-open-overview>Back to contents</button>
+        <button class="btn btn--primary" data-goto="0">Restart journey</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ RAIL ============ -->
+<nav class="rail" aria-label="Slide navigation">
+  <button class="rail__nav" data-prev aria-label="Previous slide">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-l"/></svg>
+  </button>
+  <div class="row" id="dots" style="gap:2px"></div>
+  <button class="rail__nav" data-next aria-label="Next slide">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+  </button>
+</nav>
+
+<!-- ============ OVERVIEW ============ -->
+<div class="overview" id="overview" role="dialog" aria-label="Slide overview" aria-modal="true">
+  <div class="overview__grid" id="ovGrid"></div>
+</div>
+
+<script src="js/deck.js"></script>
+</body>
+</html>
