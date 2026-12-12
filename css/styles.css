@@ -391,12 +391,41 @@ em.accent{font-style:italic;color:var(--kd-700)}
   .c7,.c8,.c9{grid-column:span 12}
   .c6{grid-column:span 12}
 }
+/* Phones & tablets: scroll at full size instead of shrinking to fit. */
+@media (max-width:900px), (max-height:819px){
+  .slide{padding-top:78px;padding-bottom:108px;min-height:100dvh}
+  .slide.is-active{justify-content:flex-start}
+  .slide__inner{zoom:1 !important}
+}
 @media (max-width:680px){
   .c3,.c4,.c5,.c6,.c7,.c8,.c9{grid-column:span 12}
   .quiz__opts--2,.quiz__opts--4{grid-template-columns:1fr}
   .brand__tag{display:none}
-  .rail__dot{width:18px;height:18px}
-  .slide{padding-top:78px}
+
+  /* Mobile: each slide scrolls at full size; nav stays reachable. */
+  .slide{padding-top:74px;padding-bottom:104px;min-height:100dvh}
+  .slide.is-active{justify-content:flex-start}
+  .slide__inner{zoom:1 !important}
+
+  /* Topbar: keep the mark and counter, drop the wordy button. */
+  .topbar{padding:10px 16px;gap:10px}
+  .brand__mark{height:22px}
+  .topbar [data-open-overview]{font-size:12px;padding:8px 12px}
+
+  /* Rail: 20 dots cannot fit a phone — show prev / counter / next. */
+  .rail{bottom:14px;gap:6px;padding:7px 10px;max-width:calc(100vw - 24px)}
+  .rail #dots{display:none}
+  .rail__count{
+    display:inline-block;font-family:var(--font-mono);font-size:12px;
+    color:var(--ink);min-width:56px;text-align:center;letter-spacing:.04em;
+  }
+  .rail__nav{width:34px;height:34px}
+  .rail__sep{display:none}
+
+  /* Full-width tap targets for primary actions. */
+  .btn{min-height:44px}
+  .opt{min-height:46px}
+  .quiz__opts .opt{justify-content:flex-start}
 }
 
 /* ---------- Reduced motion ---------- */

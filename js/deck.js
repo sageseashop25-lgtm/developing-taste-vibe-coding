@@ -67,6 +67,11 @@
     if (!s) return;
     var inner = s.querySelector('.slide__inner');
     if (!inner) return;
+    // On phones/tablets, slides scroll at full size instead of shrinking.
+    if (window.innerWidth <= 900 || window.innerHeight < 820) {
+      inner.style.setProperty('--fit', 1);
+      return;
+    }
     var cs = getComputedStyle(s);
     var pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     var avail = Math.max(320, window.innerHeight - pad - 8);
@@ -98,6 +103,8 @@
     $$('.ov-card', elOvGrid).forEach(function (c, i) { c.classList.toggle('is-current', i === cur); });
     elCur.textContent = pad(cur + 1);
     elTot.textContent = pad(total);
+    var rc = $('#railCount');
+    if (rc) rc.textContent = pad(cur + 1) + ' / ' + pad(total);
     btnPrev.disabled = cur === 0;
     btnNext.disabled = cur === total - 1;
     if (history.replaceState) history.replaceState(null, '', '#p' + cur);
