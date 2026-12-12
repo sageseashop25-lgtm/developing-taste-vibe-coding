@@ -17,6 +17,13 @@
   var cur    = 0;
   var score  = { correct: 0, answered: 0, total: 0 };
 
+  /* Per-slide reset registry — each module registers how to clear its own state. */
+  var slideResetters = [];
+  function registerReset(el, fn) {
+    var slide = el && el.closest ? el.closest('.slide') : null;
+    if (slide) slideResetters.push({ slide: slide, fn: fn });
+  }
+
   var elCur   = $('#cur');
   var elTot   = $('#tot');
   var elDots  = $('#dots');
@@ -200,12 +207,14 @@
     var opts = $$('.opt', quiz);
     var explain = $('.explain', quiz);
     var answered = false;
+    var chosenCorrect = false;
 
     opts.forEach(function (opt) {
       opt.addEventListener('click', function () {
         if (answered) return;
         answered = true;
         var isRight = opt.dataset.correct === 'true';
+        chosenCorrect = isRight;
 
         opts.forEach(function (o) {
           o.classList.add('is-locked');
@@ -218,6 +227,17 @@
         if (explain) explain.classList.add('is-shown');
       });
     });
+
+    registerReset(quiz, function () {
+      if (answered) {
+        score.answered--;
+        if (chosenCorrect) score.correct--;
+      }
+      answered = false;
+      chosenCorrect = false;
+      opts.forEach(function (o) { o.classList.remove('is-locked', 'is-correct', 'is-wrong'); });
+      if (explain) explain.classList.remove('is-shown');
+    });
   });
 
   /* ======================================================================
@@ -228,10 +248,11 @@
     b: 'Opened in one try.'
   };
   $$('[data-door]').forEach(function (door) {
+    var key = door.dataset.door;
+    var wrap = door.closest('.door-wrap');
+    var msg = $('[data-door-msg="' + key + '"]');
+    var msgInitial = msg ? msg.textContent : '';
     door.addEventListener('click', function () {
-      var key = door.dataset.door;
-      var wrap = door.closest('.door-wrap');
-      var msg = $('[data-door-msg="' + key + '"]');
       if (key === 'a') {
         door.classList.remove('is-shake');
         void door.offsetWidth;
@@ -243,22 +264,32 @@
       wrap.classList.add('is-done');
       $$('[data-step]').forEach(function (c) { c.classList.add('chip--kd'); });
     });
+    registerReset(door, function () {
+      door.classList.remove('is-shake', 'is-open');
+      if (msg) msg.textContent = msgInitial;
+      if (wrap) wrap.classList.remove('is-done');
+      $$('[data-step]').forEach(function (c) { c.classList.remove('chip--kd'); });
+    });
   });
 
   /* ======================================================================
      4. PAGE 2 — UI / UX LENS
      ====================================================================== */
-  $$('[data-lens]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var lens = btn.dataset.lens;
-      $$('[data-lens]').forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-on', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      $$('[data-pane]').forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === lens); });
+  var lensButtons = $$('[data-lens]');
+  var lensInitial = lensButtons.filter(function (b) { return b.classList.contains('is-on'); })[0] || lensButtons[0];
+  function selectLens(btn) {
+    var lens = btn.dataset.lens;
+    lensButtons.forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    $$('[data-pane]').forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === lens); });
+  }
+  lensButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { selectLens(btn); });
   });
+  registerReset(lensButtons[0], function () { selectLens(lensInitial); });
 
   /* ======================================================================
      5. PAGE 3 — VOTING
@@ -279,13 +310,16 @@
     var sides = $$('.vote__side', vote);
     var result = $('.vote__result', vote);
     var chip = $('[data-pair-state="' + pair + '"]');
+    var chipInitial = chip ? { text: chip.textContent, cls: chip.className } : null;
     var done = false;
+    var chosenCorrect = false;
 
     sides.forEach(function (side) {
       side.addEventListener('click', function () {
         if (done) return;
         done = true;
         var isRight = side.dataset.correct === 'true';
+        chosenCorrect = isRight;
 
         sides.forEach(function (s) {
           s.classList.add('is-locked');
@@ -304,6 +338,18 @@
         score.answered++;
         if (isRight) score.correct++;
       });
+    });
+
+    registerReset(vote, function () {
+      if (done) {
+        score.answered--;
+        if (chosenCorrect) score.correct--;
+      }
+      done = false;
+      chosenCorrect = false;
+      sides.forEach(function (s) { s.classList.remove('is-locked', 'is-correct', 'is-wrong'); });
+      if (result) { result.innerHTML = ''; result.classList.remove('is-shown'); }
+      if (chip && chipInitial) { chip.textContent = chipInitial.text; chip.className = chipInitial.cls; }
     });
   });
 
@@ -347,6 +393,11 @@
       var preview = $('[data-preview="' + key + '"]');
       var note = $('[data-note="' + key + '"]');
       var start = null, raf = null, picked = false;
+      var noteInitial = note.textContent;
+      var noteClassInitial = note.className;
+      var previewBgInitial = preview.style.background;
+      var previewColorInitial = preview.style.color;
+      var timerInitial = timerEl.textContent;
 
       function tick() {
         if (picked) return;
@@ -386,6 +437,18 @@
           note.classList.add('is-done');
         });
       });
+
+      registerReset(grid, function () {
+        if (raf) cancelAnimationFrame(raf);
+        start = null; raf = null; picked = false;
+        timerEl.textContent = timerInitial;
+        $$('.sw', grid).forEach(function (s) { s.classList.remove('is-on'); });
+        preview.style.background = previewBgInitial;
+        preview.style.color = previewColorInitial;
+        preview.style.boxShadow = '';
+        note.textContent = noteInitial;
+        note.className = noteClassInitial;
+      });
     });
   }
   buildSwatches();
@@ -417,19 +480,23 @@
   };
   var QICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-question"/></svg>';
 
-  $$('[data-layer]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var d = pyrData[btn.dataset.layer];
-      if (!d) return;
-      $$('[data-layer]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
-      $('[data-pyr-kicker]').textContent = d.n;
-      $('[data-pyr-title]').textContent = d.t;
-      $('[data-pyr-body]').textContent = d.b;
-      $('[data-pyr-list]').innerHTML = d.q.map(function (q) {
-        return '<li>' + QICON + '<span>' + q + '</span></li>';
-      }).join('');
-    });
+  var layerButtons = $$('[data-layer]');
+  var layerInitial = layerButtons.filter(function (b) { return b.classList.contains('is-on'); })[0] || layerButtons[0];
+  function selectLayer(btn) {
+    var d = pyrData[btn.dataset.layer];
+    if (!d) return;
+    layerButtons.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+    $('[data-pyr-kicker]').textContent = d.n;
+    $('[data-pyr-title]').textContent = d.t;
+    $('[data-pyr-body]').textContent = d.b;
+    $('[data-pyr-list]').innerHTML = d.q.map(function (q) {
+      return '<li>' + QICON + '<span>' + q + '</span></li>';
+    }).join('');
+  }
+  layerButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () { selectLayer(btn); });
   });
+  registerReset(layerButtons[0], function () { selectLayer(layerInitial); });
 
   /* ======================================================================
      8. PAGE 8 — DESIGN LANGUAGE
@@ -445,20 +512,24 @@
     darkacad: { t: 'Dark Academia', b: 'Deep browns, low lamplight, old-library texture. Scholarly, moody, intimate \u2014 the same bones as Light Academia in a darker room.', tags: ['moody', 'deep', 'scholarly'], p: '"Dark Academia: deep brown and ink palette, low-key lighting, serif display, aged texture, restrained gold accent."' }
   };
 
-  $$('[data-style]').forEach(function (card) {
-    card.addEventListener('click', function () {
-      var d = styleData[card.dataset.style];
-      if (!d) return;
-      $$('[data-style]').forEach(function (c) { c.classList.toggle('is-on', c === card); });
-      $('[data-style-title]').textContent = d.t;
-      $('[data-style-body]').textContent = d.b;
-      $('[data-style-tags]').innerHTML = d.tags.map(function (t) {
-        return '<span class="chip">' + t + '</span>';
-      }).join('');
-      var pre = $('[data-style-panel] .code pre');
-      if (pre) pre.innerHTML = '<span class="s">' + d.p + '</span>';
-    });
+  var styleCards = $$('[data-style]');
+  var styleInitial = styleCards.filter(function (c) { return c.classList.contains('is-on'); })[0] || styleCards[0];
+  function selectStyle(card) {
+    var d = styleData[card.dataset.style];
+    if (!d) return;
+    styleCards.forEach(function (c) { c.classList.toggle('is-on', c === card); });
+    $('[data-style-title]').textContent = d.t;
+    $('[data-style-body]').textContent = d.b;
+    $('[data-style-tags]').innerHTML = d.tags.map(function (t) {
+      return '<span class="chip">' + t + '</span>';
+    }).join('');
+    var pre = $('[data-style-panel] .code pre');
+    if (pre) pre.innerHTML = '<span class="s">' + d.p + '</span>';
+  }
+  styleCards.forEach(function (card) {
+    card.addEventListener('click', function () { selectStyle(card); });
   });
+  registerReset(styleCards[0], function () { selectStyle(styleInitial); });
 
   /* ======================================================================
      9. PAGE 9 — MOOD BOARD
@@ -550,24 +621,28 @@
       if (el) place(el);
     });
 
-    var reset = $('[data-board-reset]');
-    if (reset) {
-      reset.addEventListener('click', function () {
-        placed = [];
-        $$('.board__slot', board).forEach(function (sl, i) {
-          sl.classList.remove('is-filled');
-          sl.textContent = pad(i + 1);
-        });
-        $$('.tile', tray).forEach(function (t) { t.classList.remove('is-used'); });
-        updateCount();
+    function clearBoard() {
+      placed = [];
+      $$('.board__slot', board).forEach(function (sl, i) {
+        sl.classList.remove('is-filled');
+        sl.textContent = pad(i + 1);
+      });
+      $$('.tile', tray).forEach(function (t) { t.classList.remove('is-used'); });
+      updateCount();
+    }
+    function restoreBoard() {
+      clearBoard();
+      /* seed a calm board so the quiz makes sense immediately */
+      [0, 1, 2, 4, 6, 8, 9, 11].forEach(function (i) {
+        var el = $('.tile[data-tile="' + i + '"]', tray);
+        if (el) place(el);
       });
     }
 
-    /* seed a calm board so the quiz makes sense immediately */
-    [0, 1, 2, 4, 6, 8, 9, 11].forEach(function (i) {
-      var el = $('.tile[data-tile="' + i + '"]', tray);
-      if (el) place(el);
-    });
+    var reset = $('[data-board-reset]');
+    if (reset) reset.addEventListener('click', clearBoard);
+    restoreBoard();
+    registerReset(board, restoreBoard);
   }
 
   /* ======================================================================
@@ -583,13 +658,17 @@
     input:   '<b>Input</b> &mdash; label above, error below, focus ring defined once. The boring parts are already solved.',
     page:    '<b>A whole page</b> &mdash; and this is the point. The page is not designed. It is <b>assembled</b> from decisions that were made once, correctly.'
   };
-  $$('[data-brick]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      $$('[data-brick]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
-      var out = $('[data-lego-out]');
-      out.innerHTML = brickData[b.dataset.brick] || '';
-    });
+  var bricks = $$('[data-brick]');
+  var brickInitial = bricks.filter(function (b) { return b.classList.contains('is-on'); })[0] || bricks[0];
+  function selectBrick(b) {
+    bricks.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    var out = $('[data-lego-out]');
+    out.innerHTML = brickData[b.dataset.brick] || '';
+  }
+  bricks.forEach(function (b) {
+    b.addEventListener('click', function () { selectBrick(b); });
   });
+  registerReset(bricks[0], function () { selectBrick(brickInitial); });
 
   /* ======================================================================
      11. PAGE 11 — TAILWIND TOGGLE
@@ -657,10 +736,12 @@
     $('[data-tw-note]').textContent = twNote[key];
     $('[data-tw-file]').textContent = twFile[key];
   }
-  $$('[data-tw]').forEach(function (b) {
+  var twButtons = $$('[data-tw]');
+  twButtons.forEach(function (b) {
     b.addEventListener('click', function () { setTW(b.dataset.tw); });
   });
   setTW('tailwind');
+  registerReset(twButtons[0], function () { setTW('tailwind'); });
 
   /* ======================================================================
      12. PAGE 15 — TIMELINE
@@ -688,7 +769,8 @@
                { t: 'Style grid \u2014 pick the direction', u: L + 'c-fu.github.io/kracked_designs/index.html#grid', ghost: true }],
     stitch:   [{ t: 'Google Stitch \u2014 make the wireframe', u: L + 'stitch.google.com/' }],
     v0:       [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }],
-    deploy:   [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }]
+    deploy:   [{ t: 'V0 \u2014 build apps + deploy', u: L + 'v0.app/' }],
+    showcase: [{ t: 'KD Showcase \u2014 community work', u: L + 'krackeddevs.com/showcase' }]
   };
   var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-link"/></svg>';
   function renderTools(step) {
@@ -720,6 +802,15 @@
     });
   });
   renderTools('spec');
+  registerReset($('.tl__step'), function () {
+    $$('.tl__step').forEach(function (b) { b.classList.toggle('is-on', b.dataset.step === 'spec'); });
+    var d = tlData.spec;
+    $('[data-tl-phase]').textContent = d.p;
+    $('[data-tl-title]').textContent = d.t;
+    $('[data-tl-body]').textContent = d.b;
+    $('[data-tl-out]').textContent = d.o;
+    renderTools('spec');
+  });
 
   /* ======================================================================
      13. PAGE 16 — QUESTIONS
@@ -732,16 +823,20 @@
     refs:   { l: '05 \u00b7 What references should inspire it?', w: '"Something like Airbnb."', s: '"Headspace for the calm, Cosmos for the curation, and one National Geographic annual report for the layout rhythm."' },
     limits: { l: '06 \u00b7 What constraints should exist?', w: '"No constraints, be creative."', s: '"Five colours, two typefaces, one accent. Every screen must work at 390px wide."' }
   };
-  $$('[data-q]').forEach(function (card) {
-    card.addEventListener('click', function () {
-      var d = qData[card.dataset.q];
-      if (!d) return;
-      $$('[data-q]').forEach(function (c) { c.classList.toggle('is-on', c === card); });
-      $('[data-q-label]').textContent = d.l;
-      $('[data-q-weak]').textContent = d.w;
-      $('[data-q-strong]').textContent = d.s;
-    });
+  var qCards = $$('[data-q]');
+  var qInitial = qCards.filter(function (c) { return c.classList.contains('is-on'); })[0] || qCards[0];
+  function selectQ(card) {
+    var d = qData[card.dataset.q];
+    if (!d) return;
+    qCards.forEach(function (c) { c.classList.toggle('is-on', c === card); });
+    $('[data-q-label]').textContent = d.l;
+    $('[data-q-weak]').textContent = d.w;
+    $('[data-q-strong]').textContent = d.s;
+  }
+  qCards.forEach(function (card) {
+    card.addEventListener('click', function () { selectQ(card); });
   });
+  registerReset(qCards[0], function () { selectQ(qInitial); });
 
   /* ======================================================================
      14. PAGE 17 — FINAL TASTE CHALLENGE
@@ -839,6 +934,46 @@
     });
   });
   renderFC();
+  registerReset($('[data-pick]'), function () {
+    fc.style = 1; fc.colour = 1; fc.type = 1; fc.mood = 1;
+    $$('[data-pick]').forEach(function (group) {
+      $$('.pick__o', group).forEach(function (o) {
+        o.classList.toggle('is-on', +o.dataset.v === 1);
+      });
+    });
+    renderFC();
+  });
+
+  /* ----------------------------------------------------------------------
+     Per-slide "Try again" buttons — one on every interactive slide.
+     Each one runs only the reset hooks registered for that slide.
+     ---------------------------------------------------------------------- */
+  var RESET_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><path d="M3 4v5h5"/></svg>';
+  var resetSlides = [];
+  slideResetters.forEach(function (r) {
+    if (resetSlides.indexOf(r.slide) === -1) resetSlides.push(r.slide);
+  });
+  resetSlides.forEach(function (slide) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slide-reset';
+    btn.innerHTML = RESET_ICON + '<span>Try again</span>';
+    btn.setAttribute('aria-label', 'Reset this slide');
+    btn.title = 'Clear this slide and start again';
+    btn.addEventListener('click', function () {
+      slideResetters.forEach(function (r) { if (r.slide === slide) r.fn(); });
+      btn.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(0.94)' }, { transform: 'scale(1)' }],
+        { duration: 220, easing: 'ease-out' }
+      );
+    });
+    var anchor = $('.takeaway', slide);
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor);
+    else {
+      var inner = $('.slide__inner', slide) || slide;
+      inner.appendChild(btn);
+    }
+  });
 
   /* expose a small hook for presenters */
   window.KDDeck = {
